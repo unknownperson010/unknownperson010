@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thakur Samrat Prateek Raj | KryonOS System Architect & AI Engineer</title>
+  <meta name="description" content="Official KryonOS Web Operating System Portfolio of Thakur Samrat Prateek Raj (@unknownperson010) — System Architect, Kernel Developer, AI Engineer, Robotics Pioneer.">
+  <meta name="keywords" content="Thakur Samrat Prateek Raj, KryonOS, Operating System Developer, AI Engineer, Robotics, Embedded Systems, C, C++, Kernel Programming, Portfolio">
+  <meta name="author" content="Thakur Samrat Prateek Raj">
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Orbitron:wght@400;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="os-theme-dark">
+
+  <!-- Custom Sci-Fi Glowing Laser Cursor -->
+  <div id="custom-cursor" class="custom-cursor">
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+  </div>
+
+  <!-- Boot Loader / OS Startup Screen -->
+  <div id="boot-loader" class="boot-loader">
+    <div class="boot-content">
+      <div class="boot-logo-wrapper">
+        <div class="boot-ring outer"></div>
+        <div class="boot-ring inner"></div>
+        <div class="boot-logo-text">KRYON<span>OS</span></div>
+      </div>
+      
+      <div class="boot-status-box">
+        <div id="boot-log-text" class="boot-log-text">> KRYON_OS_BOOTLOADER v4.2.0-RELEASE</div>
+        <div class="boot-progress-bar-container">
+          <div id="boot-progress-fill" class="boot-progress-fill"></div>
+        </div>
+        <div class="boot-meta-info">
+          <span id="boot-percentage">0%</span>
+          <span class="boot-secure-tag"><i class="fa-solid fa-shield-halved"></i> SECURE BOOT ENABLED</span>
+        </div>
+      </div>
+
+      <button id="skip-boot-btn" class="skip-boot-btn">SKIP INITIALIZATION <i class="fa-solid fa-forward-step"></i></button>
+    </div>
+  </div>
+
+  <!-- Dynamic Canvas Background & Hologram Overlay -->
+  <canvas id="bg-canvas"></canvas>
+  <div class="hologram-grid-overlay"></div>
+  <div class="scanline-overlay"></div>
+
+  <!-- Floating Glass OS Navbar / Taskbar -->
+  <header class="os-navbar">
+    <div class="nav-glass-container">
+      <div class="nav-brand">
+        <span class="os-status-pulse"></span>
+        <div class="brand-title">KRYON<span>OS</span> <span class="ver-tag">v4.2</span></div>
+      </div>
+
+      <nav class="nav-menu">
+        <a href="#hero" class="nav-item active"><i class="fa-solid fa-house"></i> <span>Main</span></a>
+        <a href="#hud-section" class="nav-item"><i class="fa-solid fa-chart-line"></i> <span>Telemetry</span></a>
+        <a href="#terminal-section" class="nav-item"><i class="fa-solid fa-terminal"></i> <span>Console</span></a>
+        <a href="#kryonos-section" class="nav-item"><i class="fa-solid fa-microchip"></i> <span>KryonOS</span></a>
+        <a href="#projects-section" class="nav-item"><i class="fa-solid fa-cube"></i> <span>Projects</span></a>
+        <a href="#stack-section" class="nav-item"><i class="fa-solid fa-layer-group"></i> <span>Stack</span></a>
+        <a href="#ai-core-section" class="nav-item"><i class="fa-solid fa-brain"></i> <span>AI Core</span></a>
+        <a href="#timeline-section" class="nav-item"><i class="fa-solid fa-timeline"></i> <span>Roadmap</span></a>
+        <a href="#contact-section" class="nav-item btn-contact-nav"><i class="fa-solid fa-paper-plane"></i> <span>Contact</span></a>
+      </nav>
+
+      <div class="nav-sys-widget">
+        <span id="nav-clock" class="nav-clock">00:00:00 UTC</span>
+        <button id="btn-toggle-fullscreen" class="icon-widget-btn" title="Toggle Fullscreen"><i class="fa-solid fa-expand"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-wrapper">
+
+    <!-- 1. Hero Landing Section -->
+    <section id="hero" class="hero-wrapper">
+      <div class="hero-inner">
+
+        <div class="hero-top-meta">
+          <span class="badge-pill green"><span class="dot"></span> SYSTEM ONLINE</span>
+          <span class="badge-pill cyan"><i class="fa-solid fa-shield-halved"></i> SYSTEM ARCHITECT</span>
+          <span class="badge-pill crimson"><i class="fa-solid fa-microchip"></i> KRYONOS KERNEL</span>
+          <span class="badge-pill gold"><i class="fa-solid fa-location-dot"></i> INDIA 🇮🇳</span>
+        </div>
+
+        <h1 class="hero-main-title">
+          <span class="text-glow">THAKUR SAMRAT</span><br>
+          <span class="text-gradient">PRATEEK RAJ</span>
+        </h1>
+
+        <div class="typing-container">
+          <span class="prompt-arrow">></span>
+          <span id="hero-typing-target" class="typing-text"></span>
+          <span class="typing-cursor"></span>
+        </div>
+
+        <p class="hero-bio">
+          Architecting <strong>KryonOS</strong> from first principles. Engineering custom monolithic x86/ARM kernels, bare-metal multitasking schedulers, privacy-first offline neural networks, and autonomous hardware-robotics platforms.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="hero-actions">
+          <a href="#kryonos-section" class="os-btn primary"><i class="fa-solid fa-cube"></i> Explore KryonOS Core</a>
+          <a href="#projects-section" class="os-btn secondary"><i class="fa-solid fa-code-branch"></i> View Projects</a>
+          <a href="https://github.com/unknownperson010" target="_blank" class="os-btn github"><i class="fa-brands fa-github"></i> GitHub (@unknownperson010)</a>
+        </div>
+
+        <!-- Dynamic Counter Metrics -->
+        <div class="hero-counters-grid">
+          <div class="counter-card" data-tilt>
+            <div class="counter-icon cyan"><i class="fa-solid fa-code-commit"></i></div>
+            <div class="counter-body">
+              <div class="counter-num" data-target="1450">0</div>
+              <div class="counter-label">Kernel Commits</div>
+            </div>
+          </div>
+
+          <div class="counter-card" data-tilt>
+            <div class="counter-icon crimson"><i class="fa-solid fa-microchip"></i></div>
+            <div class="counter-body">
+              <div class="counter-num" data-target="100">0</div>
+              <div class="counter-label">Bare-Metal Drivers</div>
+            </div>
+          </div>
+
+          <div class="counter-card" data-tilt>
+            <div class="counter-icon green"><i class="fa-solid fa-brain"></i></div>
+            <div class="counter-body">
+              <div class="counter-num" data-target="99">0</div>
+              <div class="counter-label">% Neural Efficiency</div>
+            </div>
+          </div>
+
+          <div class="counter-card" data-tilt>
+            <div class="counter-icon gold"><i class="fa-solid fa-bolt"></i></div>
+            <div class="counter-body">
+              <div class="counter-num" data-target="60">0</div>
+              <div class="counter-label">FPS Target Render</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2. Real-Time Telemetry & System Diagnostics -->
+    <section id="hud-section" class="hud-wrapper">
+      <div class="section-container">
+        
+        <div class="section-header center">
+          <span class="hud-tag"><i class="fa-solid fa-desktop"></i> REAL-TIME TELEMETRY</span>
+          <h2 class="section-title">KryonOS Live System Diagnostics</h2>
+          <p class="section-subtitle">Live hardware monitoring, CPU/GPU utilization, RAM allocations, and neural core throughput.</p>
+        </div>
+
+        <!-- Telemetry Gauges Grid -->
+        <div class="telemetry-grid">
+          
+          <!-- CPU Card -->
+          <div class="hud-card" data-tilt>
+            <div class="hud-card-header">
+              <span><i class="fa-solid fa-microchip text-cyan"></i> CPU Utilization</span>
+              <span id="cpu-val" class="hud-val text-cyan">18%</span>
+            </div>
+            <div class="meter-bar-track">
+              <div id="cpu-bar" class="meter-bar-fill cyan" style="width: 18%;"></div>
+            </div>
+            <canvas id="cpu-chart" class="hud-canvas-graph"></canvas>
+          </div>
+
+          <!-- GPU / Neural Processor -->
+          <div class="hud-card" data-tilt>
+            <div class="hud-card-header">
+              <span><i class="fa-solid fa-brain text-crimson"></i> Neural AI Engine</span>
+              <span id="ai-val" class="hud-val text-crimson">94.8%</span>
+            </div>
+            <div class="meter-bar-track">
+              <div id="ai-bar" class="meter-bar-fill crimson" style="width: 94.8%;"></div>
+            </div>
+            <canvas id="ai-chart" class="hud-canvas-graph"></canvas>
+          </div>
+
+          <!-- RAM Memory Allocation -->
+          <div class="hud-card" data-tilt>
+            <div class="hud-card-header">
+              <span><i class="fa-solid fa-memory text-green"></i> System Memory</span>
+              <span id="ram-val" class="hud-val text-green">4.2 / 32 GB</span>
+            </div>
+            <div class="meter-bar-track">
+              <div id="ram-bar" class="meter-bar-fill green" style="width: 13.1%;"></div>
+            </div>
+            <canvas id="ram-chart" class="hud-canvas-graph"></canvas>
+          </div>
+
+          <!-- Kernel FPS & Network -->
+          <div class="hud-card" data-tilt>
+            <div class="hud-card-header">
+              <span><i class="fa-solid fa-network-wired text-gold"></i> Network Telemetry</span>
+              <span id="net-val" class="hud-val text-gold">1.2 Gbps</span>
+            </div>
+            <div class="meter-bar-track">
+              <div id="net-bar" class="meter-bar-fill gold" style="width: 78%;"></div>
+            </div>
+            <canvas id="net-chart" class="hud-canvas-graph"></canvas>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. Interactive Linux Console / Terminal -->
+    <section id="terminal-section" class="terminal-wrapper">
+      <div class="section-container">
+        
+        <div class="section-header left">
+          <span class="hud-tag"><i class="fa-solid fa-terminal"></i> BARE-METAL CONSOLE</span>
+          <h2 class="section-title">KryonOS Developer Shell</h2>
+          <p class="section-subtitle">Type <code>help</code> or execute commands like <code>sysinfo</code>, <code>projects</code>, <code>matrix</code>, or <code>kryonos</code>.</p>
+        </div>
+
+        <div class="os-terminal-window">
+          <div class="terminal-bar">
+            <div class="term-btns">
+              <span class="btn-dot red"></span>
+              <span class="btn-dot yellow"></span>
+              <span class="btn-dot green"></span>
+            </div>
+            <div class="term-title"><i class="fa-solid fa-terminal"></i> root@unknownperson010:~ (KryonOS-tty1)</div>
+            <div class="term-controls">
+              <button id="term-copy-btn" title="Copy Log"><i class="fa-regular fa-copy"></i> Copy</button>
+              <button id="term-clear-btn" title="Clear Screen"><i class="fa-solid fa-trash-can"></i> Clear</button>
+            </div>
+          </div>
+
+          <div id="terminal-output" class="terminal-output">
+            <div class="term-welcome-msg">
+              KryonOS Linux Shell [Release 4.2.0-x86_64]<br>
+              Type <span class="cmd-highlight">'help'</span> for a list of available system commands.<br>
+              ----------------------------------------------------------------------
+            </div>
+          </div>
+
+          <div class="terminal-input-bar">
+            <span class="term-user-prompt">root@unknownperson010:~$</span>
+            <input type="text" id="terminal-input" placeholder="Type a command (e.g. help, sysinfo, projects)..." autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. KryonOS Operating System Architecture Dashboard -->
+    <section id="kryonos-section" class="kryonos-wrapper">
+      <div class="section-container">
+
+        <div class="section-header center">
+          <span class="hud-tag"><i class="fa-solid fa-microchip"></i> FLAGSHIP PROJECT</span>
+          <h2 class="section-title">KryonOS Operating System Architecture</h2>
+          <p class="section-subtitle">A monolithic, developer-first kernel designed from scratch in C, C++, and Assembly.</p>
+        </div>
+
+        <div class="modules-grid">
+
+          <div class="module-card hyper-animated" data-tilt>
+            <div class="module-icon cyan"><i class="fa-solid fa-power-off"></i></div>
+            <div class="module-info">
+              <h3>Bootloader & Initialization</h3>
+              <p>Custom x86/ARM multiboot loader, GDT/IDT setup, long mode switching, and hardware handshake.</p>
+              <div class="module-progress"><div class="fill" style="width: 100%;"></div></div>
+              <span class="module-status"><i class="fa-solid fa-check"></i> COMPLETE</span>
+            </div>
+          </div>
+
+          <div class="module-card hyper-animated" data-tilt>
+            <div class="module-icon crimson"><i class="fa-solid fa-cpu"></i></div>
+            <div class="module-info">
+              <h3>Monolithic Kernel Core</h3>
+              <p>Bare-metal kernel ring-0 isolation, System V ABI compliance, and system call interrupt dispatcher.</p>
+              <div class="module-progress"><div class="fill" style="width: 92%;"></div></div>
+              <span class="module-status"><i class="fa-solid fa-spinner fa-spin"></i> ACTIVE DEV</span>
+            </div>
+          </div>
+
+          <div class="module-card hyper-animated" data-tilt>
+            <div class="module-icon green"><i class="fa-solid fa-memory"></i></div>
+            <div class="module-info">
+              <h3>Memory Manager (MMU)</h3>
+              <p>Paging subsystem, physical frame allocator, virtual memory space mapping, and kmalloc heap pool.</p>
+              <div class="module-progress"><div class="fill" style="width: 88%;"></div></div>
+              <span class="module-status"><i class="fa-solid fa-spinner fa-spin"></i> ACTIVE DEV</span>
+            </div>
+          </div>
+
+          <div class="module-card hyper-animated" data-tilt>
+            <div class="module-icon gold"><i class="fa-solid fa-diagram-project"></i></div>
+            <div class="module-info">
+              <h3>Preemptive Process Scheduler</h3>
+              <p>Round-Robin & Priority Multitasking scheduler, context switching assembler loops, and task queues.</p>
+              <div class="module-progress"><div class="fill" style="width: 85%;"></div></div>
+              <span class="module-status"><i class="fa-solid fa-spinner fa-spin"></i> ACTIVE DEV</span>
+            </div>
+          </div>
+
+          <div class="module-card hyper-animated" data-tilt>
+            <div class="module-icon cyan"><i class="fa-solid fa-folder-tree"></i></div>
+            <div class="module-info">
+              <h3>Virtual Filesystem (VFS)</h3>
+              <p>Custom ext-style node directory layout, file descriptor tables, RAM disk driver, and inode indexer.</p>
+              <div class="module-progress"><div class="fill" style="width: 78%;"></div></div>
+              <span class="module-status"><i class="fa-solid fa-wrench"></i> IN PROGRESS</span>
+            </div>
+          </div>
+
+          <div class="module-card hyper-animated" data-tilt>
+            <div class="module-icon crimson"><i class="fa-solid fa-brain"></i></div>
+            <div class="module-info">
+              <h3>Embedded AI Subsystem</h3>
+              <p>Zero-cloud latency local neural model executor running in kernel space for autonomous decision loops.</p>
+              <div class="module-progress"><div class="fill" style="width: 90%;"></div></div>
+              <span class="module-status"><i class="fa-solid fa-check"></i> STABLE</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5. Featured Projects Gallery -->
+    <section id="projects-section" class="projects-wrapper">
+      <div class="section-container">
+
+        <div class="section-header left">
+          <span class="hud-tag"><i class="fa-solid fa-cubes"></i> INNOVATION SUITE</span>
+          <h2 class="section-title">Featured Engineering Projects</h2>
+          <p class="section-subtitle">Explore systems software, robotics controllers, and artificial intelligence platforms.</p>
+        </div>
+
+        <div class="projects-3d-grid">
+
+          <!-- Project 1: KryonOS -->
+          <div class="glass-project-card hyper-animated" data-tilt>
+            <div class="card-badge featured">FLAGSHIP OS</div>
+            <div class="card-image-wrap">
+              <img src="kryonos_logo.jpg" alt="KryonOS Kernel Emblem" class="project-img">
+              <div class="card-img-overlay"></div>
+            </div>
+            <div class="card-content">
+              <h3 class="project-name">KryonOS Kernel</h3>
+              <span class="project-tagline">Next-Gen Custom Monolithic Operating System</span>
+              <p class="project-desc">Designed from scratch with C, C++, and Assembly. Features virtual memory management, multitasking scheduler, custom bootloader, and offline neural execution.</p>
+              <div class="tech-pill-list">
+                <span>C</span><span>C++</span><span>Assembly</span><span>QEMU</span><span>Linux</span>
+              </div>
+              <div class="card-actions">
+                <a href="https://github.com/unknownperson010" target="_blank" class="card-btn primary"><i class="fa-brands fa-github"></i> Repository</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2: Smart AI & IoT Platform -->
+          <div class="glass-project-card hyper-animated" data-tilt>
+            <div class="card-badge">AI & IOT</div>
+            <div class="card-image-wrap flex-center">
+              <i class="fa-solid fa-house-signal card-large-icon cyan"></i>
+            </div>
+            <div class="card-content">
+              <h3 class="project-name">Smart AI & IoT Platform</h3>
+              <span class="project-tagline">Offline Assistant & Hardware Edge Computing</span>
+              <p class="project-desc">Privacy-first IoT ecosystem with local speech recognition, telemetry analytics, and zero-cloud dependency powered by ESP32 sensors & edge Linux servers.</p>
+              <div class="tech-pill-list">
+                <span>Python</span><span>C++</span><span>ESP32</span><span>MQTT</span>
+              </div>
+              <div class="card-actions">
+                <a href="https://github.com/unknownperson010" target="_blank" class="card-btn secondary"><i class="fa-brands fa-github"></i> View Project</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 3: Student Laptop Initiative -->
+          <div class="glass-project-card hyper-animated" data-tilt>
+            <div class="card-badge">HARDWARE</div>
+            <div class="card-image-wrap flex-center">
+              <i class="fa-solid fa-laptop-code card-large-icon crimson"></i>
+            </div>
+            <div class="card-content">
+              <h3 class="project-name">Student Laptop Initiative</h3>
+              <span class="project-tagline">Affordable Modular Open-Hardware Computer</span>
+              <p class="project-desc">High-performance, low-cost modular computer architecture incorporating low-power ARM SoCs, lightweight Linux kernel distribution, and accessible PCB schematics.</p>
+              <div class="tech-pill-list">
+                <span>Embedded C</span><span>Linux Kernel</span><span>ARM</span>
+              </div>
+              <div class="card-actions">
+                <a href="https://github.com/unknownperson010" target="_blank" class="card-btn secondary"><i class="fa-brands fa-github"></i> View Project</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 4: Autonomous Robotics Platform -->
+          <div class="glass-project-card hyper-animated" data-tilt>
+            <div class="card-badge">ROBOTICS</div>
+            <div class="card-image-wrap flex-center">
+              <i class="fa-solid fa-robot card-large-icon green"></i>
+            </div>
+            <div class="card-content">
+              <h3 class="project-name">Autonomous Robotics Platform</h3>
+              <span class="project-tagline">Real-Time Embedded Trajectory Controllers</span>
+              <p class="project-desc">High-precision firmware for robotics navigation, PID motor control loops, and sensor fusion running on real-time microcontrollers.</p>
+              <div class="tech-pill-list">
+                <span>C++</span><span>FreeRTOS</span><span>STM32</span><span>PID</span>
+              </div>
+              <div class="card-actions">
+                <a href="https://github.com/unknownperson010" target="_blank" class="card-btn secondary"><i class="fa-brands fa-github"></i> View Project</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 6. Tech Stack Matrix & Skill Graphs -->
+    <section id="stack-section" class="stack-wrapper">
+      <div class="section-container">
+
+        <div class="section-header center">
+          <span class="hud-tag"><i class="fa-solid fa-layer-group"></i> COMPETENCY MATRIX</span>
+          <h2 class="section-title">Technical Mastery & Stack</h2>
+          <p class="section-subtitle">Proficiency metrics across systems engineering, languages, hardware, and tools.</p>
+        </div>
+
+        <div class="skills-grid">
+
+          <div class="skill-category-card hyper-animated">
+            <h3><i class="fa-solid fa-code text-cyan"></i> Systems & Languages</h3>
+            <div class="skill-item">
+              <div class="skill-info"><span>C / C++ (Bare-Metal & Kernel)</span><span>96%</span></div>
+              <div class="skill-bar"><div class="fill cyan" style="width: 96%;"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info"><span>Python (AI & Automation)</span><span>92%</span></div>
+              <div class="skill-bar"><div class="fill cyan" style="width: 92%;"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info"><span>Assembly (x86_64 / ARM)</span><span>85%</span></div>
+              <div class="skill-bar"><div class="fill cyan" style="width: 85%;"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info"><span>Java & Modern Web</span><span>88%</span></div>
+              <div class="skill-bar"><div class="fill cyan" style="width: 88%;"></div></div>
+            </div>
+          </div>
+
+          <div class="skill-category-card hyper-animated">
+            <h3><i class="fa-solid fa-microchip text-crimson"></i> OS & Hardware</h3>
+            <div class="skill-item">
+              <div class="skill-info"><span>Linux Kernel Architecture</span><span>94%</span></div>
+              <div class="skill-bar"><div class="fill crimson" style="width: 94%;"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info"><span>ESP32 & STM32 Microcontrollers</span><span>90%</span></div>
+              <div class="skill-bar"><div class="fill crimson" style="width: 90%;"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info"><span>FreeRTOS Telemetry</span><span>86%</span></div>
+              <div class="skill-bar"><div class="fill crimson" style="width: 86%;"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info"><span>QEMU Emulation & Build Systems</span><span>92%</span></div>
+              <div class="skill-bar"><div class="fill crimson" style="width: 92%;"></div></div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 7. AI Core Neural Network Visualization -->
+    <section id="ai-core-section" class="ai-core-wrapper">
+      <div class="section-container">
+        
+        <div class="section-header center">
+          <span class="hud-tag"><i class="fa-solid fa-brain"></i> NEURAL VISUALIZER</span>
+          <h2 class="section-title">KryonOS AI Core Engine</h2>
+          <p class="section-subtitle">Interactive 2D/3D neural network canvas showing real-time synaptic data routing.</p>
+        </div>
+
+        <div class="neural-canvas-container">
+          <canvas id="neural-canvas"></canvas>
+          <div class="neural-hud-overlay">
+            <div class="neural-metric">
+              <span class="label">ACTIVE SYNAPSES</span>
+              <span id="synapse-count" class="val">1,024</span>
+            </div>
+            <div class="neural-metric">
+              <span class="label">LATENCY</span>
+              <span class="val">0.4 ms</span>
+            </div>
+            <div class="neural-metric">
+              <span class="label">PRECISION</span>
+              <span class="val">FP16</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 8. Technological Roadmap / Timeline -->
+    <section id="timeline-section" class="timeline-wrapper">
+      <div class="section-container">
+
+        <div class="section-header center">
+          <span class="hud-tag"><i class="fa-solid fa-timeline"></i> DEVELOPMENT TRAJECTORY</span>
+          <h2 class="section-title">2024–2026 Technological Roadmap</h2>
+          <p class="section-subtitle">Milestones achieved and future roadmap for KryonOS Labs.</p>
+        </div>
+
+        <div class="roadmap-timeline">
+          
+          <div class="timeline-item done">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-date">PHASE I • 2024</span>
+              <h3>Kernel Foundation</h3>
+              <p>Architected GDT/IDT tables, long-mode switching, and physical page allocation for KryonOS.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item done">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-date">PHASE II • 2025</span>
+              <h3>Neural AI Integration</h3>
+              <p>Embedded offline AI micro-models for zero-latency local speech and sensor decision processing.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item active">
+            <div class="timeline-dot pulsing"></div>
+            <div class="timeline-content">
+              <span class="timeline-date">PHASE III • 2026 (CURRENT)</span>
+              <h3>KryonOS Labs Headquarters</h3>
+              <p>Deploying developer web OS interface, bare-metal hardware schematics, and open-source laptop prototype.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item future">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-date">PHASE IV • FUTURE</span>
+              <h3>Unified Ecosystem</h3>
+              <p>Unifying KryonOS AI, OS Kernel, and open-hardware laptops into a seamless developer platform.</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 9. Contact & Social Channels Section -->
+    <section id="contact-section" class="contact-wrapper">
+      <div class="section-container">
+
+        <div class="section-header center">
+          <span class="hud-tag"><i class="fa-solid fa-paper-plane"></i> DIRECT LINK</span>
+          <h2 class="section-title">Connect & Collaborate</h2>
+          <p class="section-subtitle">Open for engineering collaborations, open-source projects, and technical inquiries.</p>
+        </div>
+
+        <!-- Social Grid -->
+        <div class="social-channels-grid">
+          
+          <a href="https://www.linkedin.com/in/samrat-prateek-raj-037550343/" target="_blank" class="social-box linkedin hyper-animated">
+            <i class="fa-brands fa-linkedin-in icon"></i>
+            <div>
+              <span class="platform">LinkedIn</span>
+              <span class="handle">samrat-prateek-raj</span>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+          </a>
+
+          <a href="https://x.com/SamratRaj57501" target="_blank" class="social-box twitter hyper-animated">
+            <i class="fa-brands fa-x-twitter icon"></i>
+            <div>
+              <span class="platform">X (Twitter)</span>
+              <span class="handle">@SamratRaj57501</span>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+          </a>
+
+          <a href="https://www.instagram.com/unknown_person_010o/" target="_blank" class="social-box instagram hyper-animated">
+            <i class="fa-brands fa-instagram icon"></i>
+            <div>
+              <span class="platform">Instagram</span>
+              <span class="handle">@unknown_person_010o</span>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+          </a>
+
+          <a href="https://www.freelancer.in/u/SamratPrateekRaj" target="_blank" class="social-box freelancer hyper-animated">
+            <i class="fa-solid fa-briefcase icon"></i>
+            <div>
+              <span class="platform">Freelancer</span>
+              <span class="handle">SamratPrateekRaj</span>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+          </a>
+
+          <a href="https://www.chess.com/member/boomer-010" target="_blank" class="social-box chess hyper-animated">
+            <i class="fa-solid fa-chess-knight icon"></i>
+            <div>
+              <span class="platform">Chess.com</span>
+              <span class="handle">boomer-010</span>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+          </a>
+
+          <a href="https://github.com/unknownperson010" target="_blank" class="social-box github hyper-animated">
+            <i class="fa-brands fa-github icon"></i>
+            <div>
+              <span class="platform">GitHub</span>
+              <span class="handle">@unknownperson010</span>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Futuristic Footer -->
+  <footer class="os-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <span class="logo-text">KRYON<span>OS</span></span>
+        <span class="copy-text">© 2026 Thakur Samrat Prateek Raj (Unknown Person). All rights reserved.</span>
+      </div>
+      <div class="footer-quote">
+        "Technology should empower people, inspire innovation, and shape the future."
+      </div>
+    </div>
+  </footer>
+
+  <!-- External Scripts: Three.js & GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+  <!-- Main Application Script -->
+  <script src="script.js"></script>
+</body>
+</html>
